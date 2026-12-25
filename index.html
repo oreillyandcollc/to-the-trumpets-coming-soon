@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="To the Trumpets is coming soon.">
+<title>To the Trumpets — Coming soon</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #faf9f4; color: #181620; font: 15px Arial, sans-serif; }
+@font-face { font-family: OReillyHand; src: url("OReillyHandNo01.ttf") format("truetype"); font-display: swap; }
+body { font-family: OReillyHand, Arial, sans-serif; }
+.wrap { max-width: 1600px; margin: auto; padding: 0 clamp(20px, 4vw, 64px); }
+header { display: flex; justify-content: space-between; align-items:center; gap: 20px; padding: 22px 0; border-bottom: 1px solid #191722; }
+.brand { font-size: 26px; }
+.label { font-size: 16px; letter-spacing: .04em; text-transform: uppercase; }
+main { padding: clamp(28px, 4vw, 64px) 0; }
+.hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 36px; min-height: 540px; padding: clamp(26px, 4vw, 64px); border-radius: 16px; background: #c3adff; }
+.hero::before { content: ""; position: absolute; inset: -35% -24% -60% 30%; z-index: -1; background: repeating-radial-gradient(ellipse closest-side, #6041bd 0 1px, transparent 2px 9px); transform: rotate(-28deg); opacity: .7; mask-image: linear-gradient(90deg, transparent, #000 60%); }
+h1 { margin: 24px 0; font-size: clamp(46px, 5.5vw, 90px); line-height: 1; letter-spacing: -.03em; font-weight: normal; }
+h1 span { display: block; }
+.intro p { max-width: 520px; margin: 0; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.5; }
+.ticket { justify-self: end; width: min(100%, 425px); padding: 28px; background: #faf9f4; border: 1px solid #191722; border-radius: 10px; box-shadow: 5px 6px #191722; transform: rotate(2deg); }
+.ticket-top { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid #191722; text-transform: uppercase; }
+.ticket h2 { margin: 30px 0 12px; font-size: clamp(38px, 4vw, 60px); line-height: 1; font-weight: normal; }
+.ticket p { font-size: 20px; line-height: 1.4; }
+.ticket-bottom { margin-top: 38px; padding-top: 16px; border-top: 1px solid #191722; }
+footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0 30px; font-size: 16px; }
+@media (max-width:760px) { .hero { grid-template-columns: 1fr; min-height: 0; } .ticket { justify-self: start; transform: none; } footer { flex-wrap: wrap; } }
+@media (max-width: 760px) { h1 { font-size: clamp(26px, 7.6vw, 46px); overflow-wrap: anywhere; } }
+.hero::before { display: block; filter: url(#print-warp); }
+.fingerprint { position:absolute; z-index:-1; width:85%; height:140%; right:4%; top:-20%; fill:none; stroke:#6041bd; stroke-width:1.4; opacity:.65; transform:rotate(-18deg); pointer-events:none; }
+.fingerprint { display: none; }
+@media (max-width: 760px) {
+.wrap { padding: 0 12px; } header { gap: 8px; } .brand { font-size: 20px; } .label { font-size: 11px; }
+.hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 8px; min-height: 300px; padding: 14px; }
+h1 { margin: 16px 0; font-size: clamp(12px, 5.3vw, 32px); overflow-wrap: normal; } h1 span { white-space: nowrap; }
+.intro p { font-size: clamp(12px, 2.8vw, 18px); line-height: 1.3; }
+.ticket { padding: 10px; justify-self: end; transform: rotate(2deg); }
+.ticket-top { font-size: 10px; gap: 4px; padding-bottom: 8px; }
+.ticket h2 { font-size: clamp(12px, calc(6vw - 5px), 34px); margin: 14px 0 8px; overflow-wrap: normal; }
+.ticket p { font-size: clamp(12px, 2.8vw, 18px); line-height: 1.3; }
+.ticket-bottom { margin-top: 14px; padding-top: 8px; font-size: 10px; }
+}
+.hero::before { display: none; }
+.motif { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.motif-stage { position: relative; width: 500px; height: 360px; overflow: hidden; }
+.motif-ridges { position: absolute; inset: -35% -24% -60% 30%; background: repeating-radial-gradient(ellipse closest-side, #6041bd 0 1px, transparent 2px 9px); transform: rotate(-28deg); opacity: .7; mask-image: linear-gradient(90deg, transparent, #000 60%); filter: url(#print-warp); }
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<filter id="print-warp" x="-10%" y="-10%" width="120%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency=".008 .012" numOctaves="2" seed="7" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+</filter></svg>
+<div class="wrap">
+<header><div class="brand">To the Trumpets</div><div class="label">Coming soon</div></header>
+<main><section class="hero">
+<svg class="motif" viewBox="0 0 500 360" preserveAspectRatio="none" aria-hidden="true"><foreignObject width="500" height="360"><div class="motif-stage"><div class="motif-ridges"></div></div></foreignObject></svg>
+
+<svg class="fingerprint" viewBox="0 0 600 700" aria-hidden="true" focusable="false">
+<g id="ridges" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 608 C130 542 133 439 133 327 C133 190 204 99 300 99 C396 99 467 190 467 327 C467 441 489 552 550 617"/>
+<path d="M82 608 C146 536 151 438 151 327 C151 203 213 117 300 117 C387 117 449 203 449 327 C449 438 471 537 530 600"/>
+<path d="M101 605 C163 531 169 431 169 327 C169 214 222 135 300 135 C378 135 431 214 431 327 C431 430 449 523 511 585"/>
+<path d="M121 598 C180 523 187 430 187 327 C187 224 232 153 300 153 C368 153 413 224 413 327 C413 423 430 512 492 570"/>
+<path d="M140 588 C196 510 205 423 205 327 C205 236 241 171 300 171 C359 171 395 236 395 327 C395 419 412 498 472 554"/>
+<path d="M159 578 C212 504 223 418 223 327 C223 249 250 189 300 189 C350 189 377 249 377 327 C377 413 396 488 452 540"/>
+<path d="M178 568 C228 493 241 410 241 327 C241 261 260 207 300 207 C340 207 359 261 359 327 C359 407 379 478 431 527"/>
+<path d="M197 557 C245 482 259 402 259 327 C259 272 270 225 300 225 C330 225 341 272 341 327 C341 402 361 464 411 514"/>
+<path d="M216 545 C262 473 277 394 277 327 C277 285 283 244 300 244 C317 244 323 285 323 327 C323 395 344 452 391 500"/>
+<path d="M236 534 C278 466 295 392 295 328 C295 312 296 296 300 285 C304 296 305 312 305 328 C305 386 327 440 371 486"/>
+<path d="M84 296 C91 175 170 51 300 51 C430 51 509 175 516 296"/>
+<path d="M100 292 C110 170 184 75 300 75 C416 75 490 170 500 292"/>
+<path d="M57 345 C58 461 50 526 21 578 M543 345 C544 461 557 532 590 581"/>
+<path d="M75 329 C76 450 70 520 39 585 M525 329 C526 449 539 523 572 588"/>
+<path d="M254 602 C285 562 307 515 319 470 M345 535 C365 558 386 577 414 594"/>
+<path d="M275 608 C302 574 324 531 336 490 M330 553 C346 574 362 591 381 605"/>
+<path d="M98 660 C128 635 151 606 170 575 M430 592 C457 620 480 636 513 650"/>
+</g>
+<use href="#ridges" transform="translate(300 327) scale(1.03) translate(-300 -327)"/>
+<use href="#ridges" transform="translate(300 327) scale(1.06) translate(-300 -327)"/>
+</svg>
+<div class="intro">
+<div class="label">An independent music and cultural studio</div>
+<h1><span>Your music.</span><span>Your decisions.</span><span>Your independence.</span></h1>
+<p>To the Trumpets is coming soon.</p>
+</div>
+<aside class="ticket" aria-label="Coming soon">
+<div class="ticket-top"><span>To the Trumpets</span><span>Studio / 001</span></div>
+<h2>Something is on the way.</h2>
+<p>An independent music and cultural studio.</p>
+<div class="ticket-bottom">Coming soon</div>
+</aside></section></main>
+<footer><span>To the Trumpets</span><span>Coming soon</span></footer>
+</div></body></html>
