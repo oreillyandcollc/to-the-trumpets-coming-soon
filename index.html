@@ -49,7 +49,12 @@ h1 { margin: 16px 0; font-size: clamp(12px, 5.3vw, 32px); overflow-wrap: normal;
 .motif-ridges { position: absolute; inset: -35% -24% -60% 30%; background: repeating-radial-gradient(ellipse closest-side, #6041bd 0 1px, transparent 2px 9px); transform: rotate(-28deg); opacity: .7; mask-image: linear-gradient(90deg, transparent, #000 60%); filter: url(#print-warp); }
 </style>
 
-<meta property="og:title" content="To The Trumpets — Coming soon"><meta property="og:description" content="Find tonight’s live music in Atlanta. Free to browse, with direct links to venue tickets."><link rel="canonical" href="https://tothetrumpets.com/"></head>
+<meta property="og:title" content="To The Trumpets — Coming soon"><meta property="og:description" content="Find tonight’s live music in Atlanta. Free to browse, with direct links to venue tickets."><link rel="canonical" href="https://tothetrumpets.com/"><style>
+.launch-time {margin:1.2rem 0 0;font:600 clamp(10px,1.2vw,14px)/1.5 system-ui,sans-serif;letter-spacing:.04em}
+#launch-clock {display:block;font-size:clamp(13px,3.5vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.035em;word-spacing:.06em}
+@media(max-width:480px){#launch-clock{font-size:3.65vw}}
+</style>
+</head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <filter id="print-warp" x="-10%" y="-10%" width="120%" height="120%">
@@ -87,7 +92,7 @@ h1 { margin: 16px 0; font-size: clamp(12px, 5.3vw, 32px); overflow-wrap: normal;
 <div class="intro">
 <div class="label">An independent music and cultural studio</div>
 <h1><span>Your music.</span><span>Your decisions.</span><span>Your independence.</span></h1>
-<p>To the Trumpets is coming soon.</p>
+<div class="launch-time"><time datetime="2027-01-01T07:00:00-05:00">Jan 1, 2027 · 7 AM ET</time><span role="timer" aria-label="Time until announcement" id="launch-clock"></span></div>
 </div>
 <aside class="ticket" aria-label="Coming soon">
 <div class="ticket-top"><span>To the Trumpets</span><span>Studio / 001</span></div>
@@ -96,4 +101,26 @@ h1 { margin: 16px 0; font-size: clamp(12px, 5.3vw, 32px); overflow-wrap: normal;
 <div class="ticket-bottom">Coming soon</div>
 </aside></section></main>
 <footer><span>To the Trumpets</span><span>Coming soon</span></footer>
-</div></body></html>
+</div><script>
+(() => {
+  const end = Date.parse('2027-01-01T07:00:00-05:00');
+  const timer = document.getElementById('launch-clock');
+  let timeout;
+  function tick() {
+    clearTimeout(timeout);
+    const ms = end - Date.now();
+    if (ms <= 0) {
+      timer.parentElement.hidden = true;
+      document.removeEventListener('visibilitychange', tick);
+      return;
+    }
+    const s = Math.ceil(ms / 1000);
+    timer.textContent = [Math.floor(s/86400), Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60]
+      .map((n,i) => String(n).padStart(2,'0') + 'dhms'[i]).join(' ');
+    timeout = setTimeout(tick, ms % 1000 || 1000);
+  }
+  document.addEventListener('visibilitychange', tick);
+  tick();
+})();
+</script>
+</body></html>
